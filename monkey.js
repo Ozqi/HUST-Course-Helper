@@ -120,18 +120,37 @@
             padding: 15px;
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
             min-width: 210px;
             border: 1px solid #e0e0e0;
             font-family: Arial, sans-serif;
         `;
 
+        const titleBox = document.createElement('div');
+        titleBox.style.cssText = 'display: flex; align-items: center;'
+
+        const expandBtn = document.createElement('span');
+        expandBtn.style.cssText = `
+            width: 0; height: 0; 
+            border: 6px solid transparent; border-left-color: #333; 
+            transform: rotate(90deg); transform-origin: 25% 50%;
+        `;
+        titleBox.appendChild(expandBtn);
+
         const title = document.createElement('div');
         title.innerText = '华科刷课助手 v0.0.4';
-        title.style.cssText = 'font-size: 14px; font-weight: bold; color: #333; border-bottom: 1px solid #eee; padding-bottom: 5px;';
-        panel.appendChild(title);
+        title.style.cssText = 'font-size: 14px; font-weight: bold; color: #333; border-bottom: 1px solid #eee; cursor: pointer';
+        titleBox.appendChild(title);
+        panel.appendChild(titleBox);
+
+        const mainBox = document.createElement('div');
+        mainBox.style.cssText = `display: flex; flex-direction: column; gap: 12px; margin-top: 8px;`
+
+        let showMainBox = true;
+        titleBox.addEventListener('click', () => {
+            showMainBox = !showMainBox;
+            mainBox.style.display = showMainBox ? 'flex' : 'none';
+            expandBtn.style.transform = showMainBox ? 'rotate(90deg)' : 'none'
+        });
 
         const button = document.createElement('button');
         button.className = 'video-helper-btn';
@@ -149,7 +168,7 @@
             text-align: center;
         `;
         button.onclick = toggleAutoPlay;
-        panel.appendChild(button);
+        mainBox.appendChild(button);
 
         const modeWrapper = document.createElement('div');
         modeWrapper.style.cssText = 'display: flex; flex-direction: column; gap: 4px;';
@@ -177,7 +196,7 @@
         modeWrapper.appendChild(modeLabel);
         modeWrapper.appendChild(modeSelect);
         modeWrapper.appendChild(modeNote);
-        panel.appendChild(modeWrapper);
+        mainBox.appendChild(modeWrapper);
 
         // 配置项容器
         const configWrapper = document.createElement('div');
@@ -214,7 +233,8 @@
         label.appendChild(document.createTextNode('遇到测验等自动跳过'));
         configWrapper.appendChild(label);
 
-        panel.appendChild(configWrapper);
+        mainBox.appendChild(configWrapper);
+        panel.appendChild(mainBox);
         document.body.appendChild(panel);
     }
 
